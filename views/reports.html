@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - FinPilot</title>
+    <link rel="stylesheet" href="reports.css">
+    <link rel="stylesheet" href="common.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Cursive:wght@400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Cursive:wght@400..700&family=Smooch+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Cursive:wght@400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Smooch+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Edu+NSW+ACT+Cursive:wght@400..700&family=Edu+VIC+WA+NT+Hand:wght@400..700&family=Libertinus+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Oswald:wght@200..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Satisfy&family=Smooch+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg  fixed-top" id="navbar">
+        <div class="container-fluid">
+            <img class="navbar-header" src="images/logo (2).png" id="nav-image">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav me-auto mb-2">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/home"><img src="images/house.png">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/expenses"><img src="images/spending.png">Add Expenses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/income"><img src="images/arrows.png">Add Income</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/reports"><img src="images/report.png">Reports</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/budget"><img src="images/budget.png">Budget</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav mb-2">
+                    <li class="nav-item" id="profile-section">
+                        <a class="nav-link" href="/profile"><img src="images/user.png" id="profile-img">Profile</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="main">
+        <div class="heading">
+           <div id="main-heading">Financial Insights</div>
+           <div id="sub-heading">Understand Where Your Money Goes and Make Every Rupee Count</div>
+        </div>
+      <div>
+        <form id="selectform">
+            <div id="MonthYearSelect">
+                <div class="me-3 reportselect">
+                    <label>MONTH:</label>
+                       <select  id="month">
+                       <option value="" disabled>Select Month</option>
+                       <option value="01">January</option>
+                       <option value="02">February</option>
+                       <option value="03">March</option>
+                       <option value="04">April</option>
+                       <option value="05">May</option>
+                       <option value="06">June</option>
+                       <option value="07">July</option>
+                       <option value="08">August</option>
+                       <option value="09">September</option>
+                       <option value="10">October</option>
+                       <option value="11">November</option>
+                       <option value="12">December</option>
+                </select>
+                </div>
+                <div class="me-3 reportselect">
+                    <label>YEAR:</label>
+                    <select id="year">
+                    <option value="" disabled>Select Year</option>
+                </select>
+                </div>
+            </div>
+        </form>
+      </div>
+      <div id="card-div">
+        <div class="card" onclick="window.location.href='/home'">
+            <div class="card-body">
+                <div class="head">
+                    <img src="images/wallet.png">
+                    <h5 class="card-title">Money In</h5>
+                </div>
+                <p class="card-text">Total income received this month.</p>
+                <div class="add2"><span class="currency-icon-add" style="margin-right:10px;">₹</span><span id="report-income"></span></div>
+            </div>
+          </div>
+          <div class="card" onclick="window.location.href='/home'">
+            <div class="card-body">
+                <div class="head">
+                    <img src="images/expenses.png">
+                    <h5 class="card-title">Money Out</h5>
+                </div>
+                <p class="card-text">Total amount spent this month.</p>
+                <div class="add"><span class="currency-icon-loss" style="margin-right:10px;">₹</span><span id="report-expense"></span></div>
+            </div>
+          </div>
+          <div class="card" onclick="window.location.href='/home'">
+            <div class="card-body">
+                <div class="head">
+                    <img src="images/money (2).png">
+                    <h5 class="card-title">Net Balance</h5>
+                </div>
+                <p class="card-text">What remains after spending.</p>
+                <div class="add2"><span class="currency-icon-add" style="margin-right:10px;">₹</span><span id="report-netbalance"></span></div>
+            </div>
+          </div>
+          <div class="card" onclick="window.location.href='/home'">
+            <div class="card-body">
+                <div class="head">
+                    <img src="images/rate.png">
+                    <h5 class="card-title">Spending Rate</h5>
+                </div>
+                <p class="card-text">Percentage of income spent.</p>
+                <div class="add"><span id="report-rate"></span></div>
+            </div>
+          </div>
+      </div>
+      <div id="report-chart-row">
+      <!--EXPENSE BREAKDOWN-->
+         <div class="report-chart-card">
+           <div class="report-section-heading">
+              <h2>Where did your money go?</h2>
+              <p>Your Spending breakdown for this month.</p>
+           </div>
+           <div class="expense-chart-area">
+              <div id="expense-chart-container">
+                <canvas id="ExpenseCategoryChart"></canvas>
+              </div>
+              <div id="expense-legend"></div>
+           </div>
+         </div>
+          <!--INCOME V/S EXPENSE-->
+         <div class="report-chart-card">
+           <div class="report-section-heading">
+              <h2>Your Cash Flow</h2>
+              <p>Income compared with your spending.</p>
+           </div>           
+              <div id="cashflow-chart-container">
+                <canvas id="IncomeExpenseChart"></canvas>
+              </div>                        
+         </div>
+      </div>
+    </div>
+     <footer id="footer">
+        <div id="footer-1">
+            <img src="images/hand.png" id="imgfooter">
+            <p style="color:#46BE97; font-family:'Smooch Sans', cursive; letter-spacing:1px; font-size:15px;">
+                Your Personal Finance Companion.
+            </p>
+        </div>
+        <div id="footer-2" style="color:#46BE97; font-family:'Smooch Sans', cursive; font-size:15px;">
+            &copy; Subjected to Copyright
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+
+let expenseChart = null;
+let cashflowChart=null;
+function createcashflowChart(income,expense){
+   const canvas=document.getElementById('IncomeExpenseChart');
+   if(cashflowChart){
+    cashflowChart.destroy();
+   }
+   cashflowChart=new Chart(canvas,{
+    type:'bar',
+    data:{
+        labels:['Income','Expense'],
+        datasets:[{
+            label:'Amount',
+            data:[income,expense],
+            backgroundColor:[
+                  '#46BE97', 
+                  '#E8BA2E'
+            ],
+            borderRadius: 8,
+            barThickness:50
+        }]
+
+    },
+    options:{
+        responsive:true,
+        maintainAspectRatio:false,
+        plugins:{
+            legend:{
+                display:false
+            }
+        },
+        scales:{
+            y:{
+                beginAtZero:true,
+                ticks:{
+                    callback:function(value){
+                        return '₹'+value;
+                    }
+                }
+            },
+            x:{
+                grid:{
+                    display:false
+                }
+            }
+        }
+    }
+   });
+}
+function expensechart(categories, values) {
+    const canvas = document.getElementById('ExpenseCategoryChart');
+
+    if (expenseChart) {
+        expenseChart.destroy();
+        expenseChart = null;
+    }
+
+    const colors = [
+        '#16A87B', '#E8BA2E', '#46BE97',
+        '#0E7A5A', '#7BC8A4', '#D9B44A',
+        '#5B8C85', '#A8DADC', '#8A8D91'
+    ];
+
+    if (categories.length === 0) {
+        document.getElementById('expense-legend').textContent =
+            'No expenses recorded for this month.';
+        return;
+    }
+
+    expenseChart = new Chart(canvas, {
+        type: 'doughnut',
+        data: {
+            labels: categories,
+            datasets: [{
+                data: values,
+                backgroundColor: categories.map(
+                    (category, index) => colors[index % colors.length]
+                ),
+                borderWidth: 2,
+                borderColor: '#ffffff'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '65%',
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    });
+
+    createExpenseLegend(categories, values, colors);
+}
+function createExpenseLegend(categories,values,colors){
+     const legend=document.getElementById('expense-legend');
+     legend.innerHTML='';
+     categories.forEach((category,index)=>{
+        const item=document.createElement('div');
+        item.className='expense-legend-item';
+        const dot=document.createElement('span');
+        dot.className='expense-dot';
+        dot.style.background=colors[index%colors.length];
+        const catSpan=document.createElement('span');
+        catSpan.textContent=category;
+        const valStrong=document.createElement('strong');
+        valStrong.textContent='₹'+values[index].toFixed(2);
+        item.append(dot,catSpan,valStrong);
+        legend.appendChild(item);
+     });
+}
+
+
+function getTodaydate(){
+            const d= new Date();
+            const offset=d.getTimezoneOffset();
+            const local= new Date(d.getTime()-offset*60000);
+            return local.toISOString().split('T')[0];
+}
+        document.addEventListener('DOMContentLoaded',async()=>{
+            const yearSelect=document.getElementById('year');
+            const currentYear=getTodaydate().split('-')[0];
+            let i=1;
+            for(let year=currentYear;year>=2020;year--){
+                const option=document.createElement('option');
+                option.textContent=year;
+                option.value=year;
+                yearSelect.appendChild(option);
+                if(i==1){
+                    option.selected=true;
+                    i--;
+                }
+            }
+            const monthSelect=document.getElementById('month');
+            const currentMonth=getTodaydate().split('-')[1];
+            monthSelect.value = currentMonth;
+            await loadValues();
+        });
+        async function loadValues(){
+            const month=document.getElementById('month').value;
+            const year=document.getElementById('year').value;
+            const payload={month,year};
+            let total=0;
+            let total2=0;
+            try{
+               const res=await fetch('/api/reportincome',{
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body:JSON.stringify(payload)
+               })
+               const data=await res.json();
+                if(data.success){
+                     total=data.income.reduce((sum,e)=>sum+Number(e.amount),0);
+                    document.getElementById('report-income').textContent=total.toFixed(2);
+                }
+                const res2=await fetch('/api/reportexpense',{
+                    method:'POST',
+                    headers:{'Content-Type':'application/json'},
+                    body:JSON.stringify(payload)
+                })
+                const data2=await res2.json();
+                 if(data2.success){
+                     total2=data2.expense.reduce((sum,e)=>sum+Number(e.amount),0);
+                    document.getElementById('report-expense').textContent=total2.toFixed(2);
+                    const categoryTotals={};
+                    data2.expense.forEach(expense=>{
+                        const category=expense.category;
+                        const amount=Number(expense.amount);
+                        if(categoryTotals[category]){
+                            categoryTotals[category]+=amount;
+                        }else{
+                            categoryTotals[category]=amount;
+                        }
+                    });
+                    const categories=Object.keys(categoryTotals)
+                    const values=Object.values(categoryTotals)
+                    expensechart(categories,values);
+                }
+
+                const net=total-total2;
+                document.getElementById('report-netbalance').textContent=net.toFixed(2);
+                const spendingrate = total === 0 ? 0 : (total2 / total) * 100;
+                createcashflowChart(total, total2);
+                document.getElementById('report-rate').textContent=spendingrate.toFixed(2)+"%";
+            }catch(err){
+                console.log(err);
+            }
+        }
+        document.getElementById('month').addEventListener('change',loadValues);
+        document.getElementById('year').addEventListener('change',loadValues);
+    </script> 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function(){
+            const navCollapse=document.getElementById('navbarCollapse');
+            if(!navCollapse) return;
+            navCollapse.querySelectorAll('.nav-link').forEach(link=>{
+                link.addEventListener('click',()=>{
+                    const bsCollapse=bootstrap.Collapse.getInstance(navCollapse);
+                    if(bsCollapse && navCollapse.classList.contains('show')) bsCollapse.hide();
+                });
+            });
+            document.addEventListener('click',(e)=>{
+                const navbar=document.getElementById('navbar');
+                if(navbar && !navbar.contains(e.target) && navCollapse.classList.contains('show')){
+                    const bsCollapse=bootstrap.Collapse.getInstance(navCollapse);
+                    if(bsCollapse) bsCollapse.hide();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

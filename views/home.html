@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - FinPilot</title>
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="home.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Cursive:wght@400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Cursive:wght@400..700&family=Smooch+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Cursive:wght@400..700&family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Smooch+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top" id="navbar">
+        <div class="container-fluid">
+
+            <img class="navbar-header" src="images/logo (2).png" id="nav-image" alt="FinPilot Logo">
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarCollapse"
+                    aria-controls="navbarCollapse"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+
+                <ul class="navbar-nav me-auto mb-2">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/home">
+                            <img src="images/house.png" alt="">
+                            Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/expenses">
+                            <img src="images/spending.png" alt="">
+                            Add Expenses
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/income">
+                            <img src="images/arrows.png" alt="">
+                            Add Income
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/reports">
+                            <img src="images/report.png" alt="">
+                            Reports
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/budget">
+                            <img src="images/budget.png" alt="">
+                            Budget
+                        </a>
+                    </li>
+
+                </ul>
+
+                <ul class="navbar-nav mb-2">
+
+                    <li class="nav-item" id="profile-section">
+                        <a class="nav-link" href="/profile">
+                            <img src="images/user.png" id="profile-img" alt="">
+                            Profile
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+    </nav>
+
+    <div class="main">
+        <div class="dashboard-container">
+
+            <!-- Header + Month/Year Navigation -->
+            <div class="dashboard-header">
+                <div class="header-title-block">
+                    <div id="greeting">
+                        Welcome <span id="username"></span> !
+                    </div>
+                    <div id="overview">
+                        Smart monthly overview for <span id="selected-period-label">--</span> &middot; Today is <span id="date"></span>
+                    </div>
+                </div>
+
+                <div class="month-nav-bar" aria-label="Month selector">
+                    <button type="button" class="month-nav-btn" id="prev-month" title="Previous Month" aria-label="Previous Month">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <select id="dash-month" class="month-select-control" aria-label="Select Month">
+                        <option value="1">January</option>
+                        <option value="2">February</option>
+                        <option value="3">March</option>
+                        <option value="4">April</option>
+                        <option value="5">May</option>
+                        <option value="6">June</option>
+                        <option value="7">July</option>
+                        <option value="8">August</option>
+                        <option value="9">September</option>
+                        <option value="10">October</option>
+                        <option value="11">November</option>
+                        <option value="12">December</option>
+                    </select>
+                    <select id="dash-year" class="month-select-control" aria-label="Select Year"></select>
+                    <button type="button" class="month-nav-btn" id="next-month" title="Next Month" aria-label="Next Month">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                    <button type="button" class="current-month-pill" id="reset-month" style="display:none;">
+                        Current Month
+                    </button>
+                </div>
+            </div>
+
+            <!-- 6 Monthly KPI Cards -->
+            <div id="kpi-grid">
+                <div class="kpi-card" onclick="window.location.href='/income'">
+                    <div class="kpi-top">
+                        <div class="kpi-label-group">
+                            <div class="kpi-icon-wrap"><img src="images/wallet.png" alt=""></div>
+                            <h5 class="kpi-title">Monthly Income</h5>
+                        </div>
+                        <span class="kpi-badge" id="badge-income-count">0 entries</span>
+                    </div>
+                    <div class="kpi-value positive" id="kpi-income">₹0.00</div>
+                    <p class="kpi-subtext">Total earnings recorded in selected month.</p>
+                </div>
+
+                <div class="kpi-card" onclick="window.location.href='/expenses'">
+                    <div class="kpi-top">
+                        <div class="kpi-label-group">
+                            <div class="kpi-icon-wrap loss-bg"><img src="images/expenses.png" alt=""></div>
+                            <h5 class="kpi-title">Monthly Expenses</h5>
+                        </div>
+                        <span class="kpi-badge muted" id="badge-expense-count">0 entries</span>
+                    </div>
+                    <div class="kpi-value negative" id="kpi-expense">₹0.00</div>
+                    <p class="kpi-subtext">Total spending recorded in selected month.</p>
+                </div>
+
+                <div class="kpi-card" onclick="window.location.href='/reports'">
+                    <div class="kpi-top">
+                        <div class="kpi-label-group">
+                            <div class="kpi-icon-wrap"><img src="images/money (2).png" alt=""></div>
+                            <h5 class="kpi-title">Monthly Savings</h5>
+                        </div>
+                        <span class="kpi-badge" id="badge-savings-status">Balanced</span>
+                    </div>
+                    <div class="kpi-value positive" id="kpi-savings">₹0.00</div>
+                    <p class="kpi-subtext">Monthly income minus monthly expenses.</p>
+                </div>
+
+                <div class="kpi-card" onclick="window.location.href='/reports'">
+                    <div class="kpi-top">
+                        <div class="kpi-label-group">
+                            <div class="kpi-icon-wrap gold-bg"><img src="images/rate.png" alt=""></div>
+                            <h5 class="kpi-title">Savings Rate</h5>
+                        </div>
+                        <span class="kpi-badge muted" id="badge-rate-label">Of Income</span>
+                    </div>
+                    <div class="kpi-value neutral" id="kpi-savings-rate">0.0%</div>
+                    <p class="kpi-subtext">Percentage of monthly income saved.</p>
+                </div>
+
+                <div class="kpi-card" onclick="window.location.href='/budget'">
+                    <div class="kpi-top">
+                        <div class="kpi-label-group">
+                            <div class="kpi-icon-wrap"><img src="images/budget.png" alt=""></div>
+                            <h5 class="kpi-title">Remaining Budget</h5>
+                        </div>
+                        <span class="kpi-badge muted" id="badge-budget-used">Not Set</span>
+                    </div>
+                    <div class="kpi-value neutral" id="kpi-remaining-budget">--</div>
+                    <p class="kpi-subtext" id="kpi-budget-sub">Set a monthly budget to track remaining room.</p>
+                </div>
+
+                <div class="kpi-card" onclick="window.location.href='/expenses'">
+                    <div class="kpi-top">
+                        <div class="kpi-label-group">
+                            <div class="kpi-icon-wrap gold-bg"><img src="images/salary.png" alt=""></div>
+                            <h5 class="kpi-title">Transactions</h5>
+                        </div>
+                        <span class="kpi-badge muted" id="badge-tx-period">--</span>
+                    </div>
+                    <div class="kpi-value neutral" id="kpi-transactions">0</div>
+                    <p class="kpi-subtext" id="kpi-tx-split">0 income · 0 expenses</p>
+                </div>
+            </div>
+
+            <!-- Interactive Companion ("Pilot") + Smart Predictions -->
+            <div class="smart-row">
+                <!-- Finance Companion -->
+                <div class="smart-card companion-card">
+                    <div class="section-head">
+                        <div class="section-title-wrap">
+                            <h2>Meet Pilot · Your Finance Buddy</h2>
+                        </div>
+                        <span class="companion-mood-pill" id="companion-mood-pill">Ready</span>
+                    </div>
+
+                    <div class="companion-body">
+                        <button type="button" class="pilot-avatar-btn" id="pilot-avatar-btn" title="Click Pilot for another tip!">
+                            <svg class="pilot-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <!-- Soft aura -->
+                                <circle cx="60" cy="62" r="50" fill="#E6F7F1"/>
+                                <!-- Antenna / FinPilot crest -->
+                                <line x1="60" y1="12" x2="60" y2="23" stroke="#0E7A5A" stroke-width="4" stroke-linecap="round"/>
+                                <circle cx="60" cy="10" r="5.5" fill="#E8BA2E" stroke="#0E7A5A" stroke-width="2"/>
+                                <!-- Waving arm -->
+                                <path d="M22 66 Q12 52 20 42" fill="none" stroke="#16A87B" stroke-width="8" stroke-linecap="round"/>
+                                <circle cx="20" cy="41" r="5" fill="#E8BA2E"/>
+                                <!-- Right arm -->
+                                <path d="M98 66 Q107 74 100 84" fill="none" stroke="#16A87B" stroke-width="8" stroke-linecap="round"/>
+                                <!-- Body / Coin head -->
+                                <circle cx="60" cy="64" r="38" fill="#16A87B" stroke="#0E7A5A" stroke-width="3"/>
+                                <circle cx="60" cy="64" r="31" fill="#46BE97" opacity="0.35"/>
+                                <!-- Cheeks -->
+                                <circle cx="38" cy="67" r="4.5" fill="#FDE68A" opacity="0.75"/>
+                                <circle cx="82" cy="67" r="4.5" fill="#FDE68A" opacity="0.75"/>
+                                <!-- Eyes -->
+                                <circle cx="46" cy="57" r="5" fill="#1F2328"/>
+                                <circle cx="74" cy="57" r="5" fill="#1F2328"/>
+                                <circle cx="47.5" cy="55.3" r="1.8" fill="#FFFFFF"/>
+                                <circle cx="75.5" cy="55.3" r="1.8" fill="#FFFFFF"/>
+                                <!-- Mouth (changes dynamically by mood) -->
+                                <path id="pilot-mouth" d="M48 72 Q60 82 72 72" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+                                <!-- Gold rupee pin -->
+                                <circle cx="60" cy="92" r="9" fill="#E8BA2E" stroke="#FFFFFF" stroke-width="2"/>
+                                <text x="60" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2328">₹</text>
+                            </svg>
+                            <span class="pilot-tap-hint">Tap Pilot!</span>
+                        </button>
+
+                        <div class="speech-bubble" id="speech-bubble">
+                            <div class="speech-title" id="companion-title">Loading insights...</div>
+                            <div class="speech-message" id="companion-message">Analyzing your transactions for this month.</div>
+                            <div class="speech-tip" id="companion-tip">Tip: Keep logging daily to unlock personalized alerts.</div>
+                        </div>
+                    </div>
+
+                    <div class="companion-controls">
+                        <div class="suggestion-pills" id="companion-pills"></div>
+                        <div class="companion-actions">
+                            <a href="/expenses" class="pilot-action-link" id="companion-action-link">Add Expense</a>
+                            <button type="button" class="next-tip-btn" id="next-tip-btn">Next Tip <i class="bi bi-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Smart Predictions -->
+                <div class="smart-card">
+                    <div class="section-head">
+                        <div>
+                            <div class="section-title-wrap">
+                                <h2>Smart Predictions</h2>
+                            </div>
+                            <p class="section-subtitle">Month-end projection based on your real transaction pace</p>
+                        </div>
+                        <span class="estimate-badge" id="prediction-badge">Estimate · Not Guaranteed</span>
+                    </div>
+
+                    <div id="predictions-content"></div>
+                </div>
+            </div>
+
+            <!-- Monthly Budget Progress -->
+            <div class="budget-section-card">
+                <div class="section-head">
+                    <div>
+                        <div class="section-title-wrap">
+                            <h2>Monthly Budget Progress</h2>
+                        </div>
+                        <p class="section-subtitle">Track overall monthly spending and category caps for <span id="budget-period-label">--</span></p>
+                    </div>
+                    <a href="/budget" class="tx-link-btn">Manage Budgets</a>
+                </div>
+
+                <div id="budget-progress-content"></div>
+            </div>
+
+            <!-- Interactive Monthly Analytics (4 Charts) -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="section-head">
+                        <div>
+                            <div class="section-title-wrap"><h2>Income vs Expenses</h2></div>
+                            <p class="section-subtitle">Cash flow balance for the selected month</p>
+                        </div>
+                    </div>
+                    <div class="chart-canvas-wrap">
+                        <canvas id="incomeVsExpenseChart"></canvas>
+                        <div class="chart-empty" id="empty-ive-chart">
+                            <i class="bi bi-bar-chart"></i>
+                            <span>No income or expenses recorded for this month.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="section-head">
+                        <div>
+                            <div class="section-title-wrap"><h2>Category-wise Expense Breakdown</h2></div>
+                            <p class="section-subtitle">Where your money went this month</p>
+                        </div>
+                    </div>
+                    <div class="category-chart-flex" style="position:relative;">
+                        <div class="doughnut-wrap">
+                            <canvas id="categoryBreakdownChart"></canvas>
+                        </div>
+                        <div class="category-legend" id="category-legend"></div>
+                        <div class="chart-empty" id="empty-cat-chart">
+                            <i class="bi bi-pie-chart"></i>
+                            <span>No expenses recorded for this month.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="section-head">
+                        <div>
+                            <div class="section-title-wrap"><h2>Daily Spending Trend</h2></div>
+                            <p class="section-subtitle">Day-by-day expense pattern across the month</p>
+                        </div>
+                    </div>
+                    <div class="chart-canvas-wrap">
+                        <canvas id="dailyTrendChart"></canvas>
+                        <div class="chart-empty" id="empty-trend-chart">
+                            <i class="bi bi-graph-up"></i>
+                            <span>Add expenses in this month to view your daily spending trend.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="section-head">
+                        <div>
+                            <div class="section-title-wrap"><h2>Previous Month Comparison</h2></div>
+                            <p class="section-subtitle" id="comparison-subtitle">Comparing selected month with previous month</p>
+                        </div>
+                    </div>
+                    <div class="chart-canvas-wrap">
+                        <canvas id="monthComparisonChart"></canvas>
+                        <div class="chart-empty" id="empty-comp-chart">
+                            <i class="bi bi-columns-gap"></i>
+                            <span>No transactions in either month to compare yet.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="transactions-card">
+                <div class="section-head">
+                    <div>
+                        <div class="section-title-wrap"><h2>Recent Transactions</h2></div>
+                        <p class="section-subtitle">Latest activity recorded in <span id="tx-period-label">--</span></p>
+                    </div>
+                    <div class="tx-links">
+                        <a href="/expenses" class="tx-link-btn">View All Expenses</a>
+                        <a href="/income" class="tx-link-btn">View All Income</a>
+                    </div>
+                </div>
+                <div id="recent-transactions-content"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer id="footer">
+
+        <div id="footer-1">
+            <img src="images/hand.png" id="imgfooter" alt="">
+
+            <p style="color:#46BE97; font-family:'Smooch Sans', cursive; letter-spacing:1px; font-size:15px;">
+                Your Personal Finance Companion.
+            </p>
+        </div>
+
+        <div id="footer-2" style="color:#46BE97; font-family:'Smooch Sans', cursive; font-size:15px;">
+            &copy; Subjected to Copyright
+        </div>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        let selectedMonth = null;
+        let selectedYear = null;
+        let todayMonth = null;
+        let todayYear = null;
+
+        let incomeVsExpenseChart = null;
+        let categoryBreakdownChart = null;
+        let dailyTrendChart = null;
+        let monthComparisonChart = null;
+
+        let companionInsights = [];
+        let activeInsightIndex = 0;
+
+        function getTodaydate(){
+            const d = new Date();
+            const offset = d.getTimezoneOffset();
+            const local = new Date(d.getTime() - offset * 60000);
+            return local.toISOString().split('T')[0];
+        }
+
+        function formatINR(value){
+            const num = Number(value) || 0;
+            const sign = num < 0 ? '-' : '';
+            return sign + '₹' + Math.abs(num).toLocaleString('en-IN', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function animateValue(el, target, formatter){
+            const end = Number(target) || 0;
+            const start = Number(el.dataset.value || 0);
+            el.dataset.value = end;
+            const duration = 380;
+            const startTime = performance.now();
+
+            function step(now){
+                const t = Math.min((now - startTime) / duration, 1);
+                const eased = 1 - Math.pow(1 - t, 3);
+                const current = start + (end - start) * eased;
+                el.textContent = formatter(current);
+                if(t < 1){
+                    requestAnimationFrame(step);
+                }else{
+                    el.textContent = formatter(end);
+                }
+            }
+            requestAnimationFrame(step);
+        }
+
+        function initSelectors(){
+            const todayStr = getTodaydate();
+            document.getElementById('date').textContent = todayStr;
+            const parts = todayStr.split('-').map(Number);
+            todayYear = parts[0];
+            todayMonth = parts[1];
+            selectedYear = todayYear;
+            selectedMonth = todayMonth;
+
+            const yearSelect = document.getElementById('dash-year');
+            yearSelect.innerHTML = '';
+            for(let y = todayYear + 1; y >= 2020; y--){
+                const opt = document.createElement('option');
+                opt.value = String(y);
+                opt.textContent = String(y);
+                yearSelect.appendChild(opt);
+            }
+            yearSelect.value = String(selectedYear);
+            document.getElementById('dash-month').value = String(selectedMonth);
+            updateCurrentMonthPill();
+        }
+
+        function updateCurrentMonthPill(){
+            const btn = document.getElementById('reset-month');
+            if(selectedMonth !== todayMonth || selectedYear !== todayYear){
+                btn.style.display = 'inline-block';
+            }else{
+                btn.style.display = 'none';
+            }
+        }
+
+        async function loadProfile(){
+            try{
+                const response = await fetch('/api/profile', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                const data = await response.json();
+                if(data.success){
+                    document.getElementById('username').textContent = data.username || '';
+                }else{
+                    window.location.href = '/';
+                }
+            }catch(err){
+                document.getElementById('username').textContent = 'Unable to Load';
+                console.error('Failed to load profile:', err);
+            }
+        }
+
+        async function loadDashboard(){
+            updateCurrentMonthPill();
+            try{
+                const res = await fetch('/api/dashboard', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        month: selectedMonth,
+                        year: selectedYear,
+                        clientDate: getTodaydate()
+                    })
+                });
+                if(res.status === 401){
+                    window.location.href = '/';
+                    return;
+                }
+                const data = await res.json();
+                if(!data.success) return;
+
+                renderHeader(data.period);
+                renderKPIs(data.summary, data.period);
+                renderCompanion(data.companion);
+                renderPredictions(data.predictions, data.period);
+                renderBudgetProgress(data.budgetProgress, data.period);
+                renderCharts(data.charts);
+                renderRecentTransactions(data.recentTransactions, data.period);
+            }catch(err){
+                console.error('Failed to load dashboard:', err);
+            }
+        }
+
+        function renderHeader(period){
+            document.getElementById('selected-period-label').textContent = period.label;
+            document.getElementById('budget-period-label').textContent = period.label;
+            document.getElementById('tx-period-label').textContent = period.label;
+            document.getElementById('comparison-subtitle').textContent =
+                `Comparing ${period.label} against ${period.previousLabel}`;
+        }
+
+        function renderKPIs(summary, period){
+            animateValue(document.getElementById('kpi-income'), summary.totalIncome, formatINR);
+            animateValue(document.getElementById('kpi-expense'), summary.totalExpense, formatINR);
+
+            const savingsEl = document.getElementById('kpi-savings');
+            savingsEl.className = 'kpi-value ' + (summary.monthlySavings >= 0 ? 'positive' : 'negative');
+            animateValue(savingsEl, summary.monthlySavings, formatINR);
+
+            const rateEl = document.getElementById('kpi-savings-rate');
+            rateEl.className = 'kpi-value ' + (summary.savingsPercentage >= 0 ? 'positive' : 'negative');
+            animateValue(rateEl, summary.savingsPercentage, v => `${v.toFixed(1)}%`);
+
+            document.getElementById('badge-income-count').textContent =
+                `${summary.incomeCount} ${summary.incomeCount === 1 ? 'entry' : 'entries'}`;
+            document.getElementById('badge-expense-count').textContent =
+                `${summary.expenseCount} ${summary.expenseCount === 1 ? 'entry' : 'entries'}`;
+
+            const savingsBadge = document.getElementById('badge-savings-status');
+            if(summary.transactionCount === 0){
+                savingsBadge.textContent = 'No Data';
+                savingsBadge.className = 'kpi-badge muted';
+            }else if(summary.monthlySavings > 0){
+                savingsBadge.textContent = 'Surplus';
+                savingsBadge.className = 'kpi-badge';
+            }else if(summary.monthlySavings < 0){
+                savingsBadge.textContent = 'Deficit';
+                savingsBadge.className = 'kpi-badge danger';
+            }else{
+                savingsBadge.textContent = 'Break-even';
+                savingsBadge.className = 'kpi-badge muted';
+            }
+
+            const remEl = document.getElementById('kpi-remaining-budget');
+            const budgetBadge = document.getElementById('badge-budget-used');
+            const budgetSub = document.getElementById('kpi-budget-sub');
+            if(summary.remainingBudget === null){
+                remEl.textContent = 'Not Set';
+                remEl.className = 'kpi-value neutral';
+                remEl.dataset.value = 0;
+                budgetBadge.textContent = 'Set Budget';
+                budgetBadge.className = 'kpi-badge muted';
+                budgetSub.textContent = `No monthly budget set for ${period.label}. Click to set one.`;
+            }else{
+                remEl.className = 'kpi-value ' + (summary.remainingBudget >= 0 ? 'positive' : 'negative');
+                animateValue(remEl, summary.remainingBudget, formatINR);
+                budgetBadge.textContent = `${summary.budgetUsedPercentage.toFixed(0)}% used`;
+                if(summary.budgetUsedPercentage >= 100){
+                    budgetBadge.className = 'kpi-badge danger';
+                }else if(summary.budgetUsedPercentage >= 80){
+                    budgetBadge.className = 'kpi-badge warn';
+                }else{
+                    budgetBadge.className = 'kpi-badge';
+                }
+                budgetSub.textContent = `Out of ${formatINR(summary.totalBudget)} monthly budget.`;
+            }
+
+            animateValue(document.getElementById('kpi-transactions'), summary.transactionCount, v => String(Math.round(v)));
+            document.getElementById('badge-tx-period').textContent = period.label;
+            document.getElementById('kpi-tx-split').textContent =
+                `${summary.incomeCount} income · ${summary.expenseCount} expenses`;
+        }
+
+        function setPilotMood(mood){
+            const pill = document.getElementById('companion-mood-pill');
+            const mouth = document.getElementById('pilot-mouth');
+            pill.className = 'companion-mood-pill';
+            if(mood === 'alert'){
+                pill.classList.add('alert');
+                mouth.setAttribute('d', 'M48 78 Q60 69 72 78');
+            }else if(mood === 'cautious'){
+                pill.classList.add('cautious');
+                mouth.setAttribute('d', 'M48 74 L72 74');
+            }else if(mood === 'neutral'){
+                pill.classList.add('neutral');
+                mouth.setAttribute('d', 'M49 73 Q60 79 71 73');
+            }else{
+                mouth.setAttribute('d', 'M46 70 Q60 84 74 70');
+            }
+        }
+
+        function showInsightAt(index){
+            if(!companionInsights.length) return;
+            activeInsightIndex = ((index % companionInsights.length) + companionInsights.length) % companionInsights.length;
+            const item = companionInsights[activeInsightIndex];
+
+            const bubble = document.getElementById('speech-bubble');
+            bubble.classList.add('fade-swap');
+            setTimeout(() => {
+                document.getElementById('companion-title').textContent = item.title;
+                document.getElementById('companion-message').textContent = item.message;
+                document.getElementById('companion-tip').textContent = 'Tip: ' + item.tip;
+                const actionLink = document.getElementById('companion-action-link');
+                actionLink.textContent = item.actionText || 'Explore';
+                actionLink.href = item.actionHref || '/expenses';
+                setPilotMood(item.mood);
+                bubble.classList.remove('fade-swap');
+            }, 130);
+
+            document.querySelectorAll('.suggestion-pill').forEach((pill, i) => {
+                pill.classList.toggle('active', i === activeInsightIndex);
+            });
+        }
+
+        function renderCompanion(companion){
+            companionInsights = companion.insights || [];
+            activeInsightIndex = 0;
+
+            const moodPill = document.getElementById('companion-mood-pill');
+            moodPill.textContent = companion.statusLabel || 'Ready';
+
+            const pillsWrap = document.getElementById('companion-pills');
+            pillsWrap.innerHTML = '';
+            companionInsights.forEach((ins, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'suggestion-pill' + (idx === 0 ? ' active' : '');
+                btn.textContent = ins.title;
+                btn.addEventListener('click', () => showInsightAt(idx));
+                pillsWrap.appendChild(btn);
+            });
+
+            document.getElementById('next-tip-btn').style.display =
+                companionInsights.length > 1 ? 'inline-block' : 'none';
+
+            showInsightAt(0);
+        }
+
+        function renderPredictions(pred, period){
+            const container = document.getElementById('predictions-content');
+            const badge = document.getElementById('prediction-badge');
+            container.innerHTML = '';
+
+            if(!pred.hasEnoughData){
+                badge.textContent = 'Estimate · Insufficient Data';
+                const box = document.createElement('div');
+                box.className = 'prediction-empty';
+                box.innerHTML = `
+                    <i class="bi bi-stars"></i>
+                    <strong>Not enough data to make a reliable prediction.</strong>
+                    <p></p>
+                    <a href="/expenses" class="pilot-action-link">Log Expenses for ${period.label}</a>
+                `;
+                box.querySelector('p').textContent = pred.reason;
+                container.appendChild(box);
+                return;
+            }
+
+            badge.textContent = pred.isCompletedMonth ? 'Completed Month Summary' : 'Estimate · Not Guaranteed';
+
+            const budgetText = pred.likelyToExceedBudget === null
+                ? 'No Budget Set'
+                : (pred.likelyToExceedBudget
+                    ? `Exceeds by ${formatINR(pred.projectedOverrun)}`
+                    : 'Within Budget');
+            const budgetClass = pred.likelyToExceedBudget === null
+                ? ''
+                : (pred.likelyToExceedBudget ? 'danger' : 'positive');
+
+            const grid = document.createElement('div');
+            grid.className = 'prediction-grid';
+
+            const metrics = [
+                {
+                    label: pred.isCompletedMonth ? 'Final Monthly Expenses' : 'Est. End-of-Month Expenses',
+                    value: formatINR(pred.estimatedExpenses),
+                    cls: ''
+                },
+                {
+                    label: pred.isCompletedMonth ? 'Final Remaining Balance' : 'Expected Remaining Balance',
+                    value: formatINR(pred.expectedRemainingBalance),
+                    cls: pred.expectedRemainingBalance >= 0 ? 'positive' : 'danger'
+                },
+                {
+                    label: pred.isCompletedMonth ? 'Actual Monthly Savings' : 'Estimated Savings',
+                    value: formatINR(pred.estimatedSavings),
+                    cls: pred.estimatedSavings >= 0 ? 'positive' : 'danger'
+                },
+                {
+                    label: 'Budget Status Projection',
+                    value: budgetText,
+                    cls: budgetClass
+                }
+            ];
+
+            metrics.forEach(m => {
+                const card = document.createElement('div');
+                card.className = 'prediction-metric';
+                const lbl = document.createElement('div');
+                lbl.className = 'prediction-metric-label';
+                lbl.textContent = m.label;
+                const val = document.createElement('div');
+                val.className = 'prediction-metric-value ' + m.cls;
+                val.textContent = m.value;
+                card.append(lbl, val);
+                grid.appendChild(card);
+            });
+
+            const explain = document.createElement('div');
+            explain.className = 'prediction-explanation';
+            const title = document.createElement('strong');
+            title.textContent = pred.isCompletedMonth
+                ? 'Summary: '
+                : `Estimated Expenses: ${formatINR(pred.estimatedExpenses)} — How it was calculated: `;
+            const body = document.createElement('span');
+            body.textContent = pred.explanation + (pred.isEstimate ? ' (Estimate only, not a guaranteed outcome.)' : '');
+            explain.append(title, body);
+
+            container.append(grid, explain);
+        }
+
+        function getBarClass(pct){
+            if(pct >= 100) return 'danger';
+            if(pct >= 80) return 'warning';
+            return '';
+        }
+
+        function renderBudgetProgress(bp, period){
+            const container = document.getElementById('budget-progress-content');
+            container.innerHTML = '';
+
+            if(!bp.hasTotalBudget && (!bp.categories || bp.categories.length === 0)){
+                const empty = document.createElement('div');
+                empty.className = 'empty-state-box';
+                empty.innerHTML = `
+                    <h3>No budget set for ${period.label}</h3>
+                    <p>Set a monthly total budget and category caps to monitor progress and receive smart warnings.</p>
+                    <div class="empty-cta-row">
+                        <a href="/budget" class="empty-cta-btn">Set Budget for ${period.label}</a>
+                    </div>
+                `;
+                container.appendChild(empty);
+                return;
+            }
+
+            if(bp.hasTotalBudget){
+                const box = document.createElement('div');
+                box.className = 'budget-overview-box';
+
+                const stats = document.createElement('div');
+                stats.className = 'budget-stats-row';
+
+                const remLabel = bp.remaining >= 0
+                    ? `Remaining: ${formatINR(bp.remaining)}`
+                    : `Exceeded by: ${formatINR(Math.abs(bp.remaining))}`;
+
+                stats.innerHTML = `
+                    <span>Monthly Budget: <strong id="bp-total"></strong></span>
+                    <span>Spent: <strong id="bp-spent"></strong></span>
+                    <span><strong id="bp-rem"></strong></span>
+                    <span>Used: <strong id="bp-pct"></strong></span>
+                `;
+                stats.querySelector('#bp-total').textContent = formatINR(bp.totalBudget);
+                stats.querySelector('#bp-spent').textContent = formatINR(bp.spent);
+                stats.querySelector('#bp-rem').textContent = remLabel;
+                stats.querySelector('#bp-rem').style.color = bp.remaining >= 0 ? '#0E7A5A' : '#E63946';
+                stats.querySelector('#bp-pct').textContent = `${bp.percentage.toFixed(1)}%`;
+
+                const track = document.createElement('div');
+                track.className = 'progress-track';
+                const fill = document.createElement('div');
+                fill.className = 'progress-fill ' + getBarClass(bp.percentage);
+                fill.style.width = `${Math.min(bp.percentage, 100)}%`;
+                track.appendChild(fill);
+
+                box.append(stats, track);
+                container.appendChild(box);
+            }
+
+            if(bp.categories && bp.categories.length > 0){
+                const catGrid = document.createElement('div');
+                catGrid.className = 'category-budget-grid';
+
+                bp.categories.forEach(cat => {
+                    const item = document.createElement('div');
+                    item.className = 'cat-budget-item';
+
+                    const head = document.createElement('div');
+                    head.className = 'cat-budget-head';
+                    const nameSpan = document.createElement('span');
+                    nameSpan.textContent = cat.category;
+                    const pctSpan = document.createElement('span');
+                    pctSpan.textContent = `${cat.percentage.toFixed(0)}%`;
+                    pctSpan.style.color = cat.percentage >= 100 ? '#E63946' : (cat.percentage >= 80 ? '#B45309' : '#0E7A5A');
+                    head.append(nameSpan, pctSpan);
+
+                    const track = document.createElement('div');
+                    track.className = 'progress-track small';
+                    const fill = document.createElement('div');
+                    fill.className = 'progress-fill ' + getBarClass(cat.percentage);
+                    fill.style.width = `${Math.min(cat.percentage, 100)}%`;
+                    track.appendChild(fill);
+
+                    const meta = document.createElement('div');
+                    meta.className = 'cat-budget-meta';
+                    const spentSpan = document.createElement('span');
+                    spentSpan.textContent = `${formatINR(cat.spent)} / ${formatINR(cat.budget)}`;
+                    const remSpan = document.createElement('span');
+                    remSpan.textContent = cat.remaining >= 0
+                        ? `${formatINR(cat.remaining)} left`
+                        : `${formatINR(Math.abs(cat.remaining))} over`;
+                    meta.append(spentSpan, remSpan);
+
+                    item.append(head, track, meta);
+                    catGrid.appendChild(item);
+                });
+
+                container.appendChild(catGrid);
+            }
+        }
+
+        function renderCharts(charts){
+            // 1. Income vs Expenses
+            if(incomeVsExpenseChart){
+                incomeVsExpenseChart.destroy();
+                incomeVsExpenseChart = null;
+            }
+            const iveEmpty = document.getElementById('empty-ive-chart');
+            if(charts.incomeVsExpense.income === 0 && charts.incomeVsExpense.expense === 0){
+                iveEmpty.style.display = 'flex';
+            }else{
+                iveEmpty.style.display = 'none';
+                incomeVsExpenseChart = new Chart(document.getElementById('incomeVsExpenseChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['Income', 'Expenses'],
+                        datasets: [{
+                            label: 'Amount (₹)',
+                            data: [charts.incomeVsExpense.income, charts.incomeVsExpense.expense],
+                            backgroundColor: ['#16A87B', '#E8BA2E'],
+                            borderRadius: 10,
+                            barThickness: 56
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { callback: v => '₹' + v }
+                            },
+                            x: { grid: { display: false } }
+                        }
+                    }
+                });
+            }
+
+            // 2. Category Breakdown
+            if(categoryBreakdownChart){
+                categoryBreakdownChart.destroy();
+                categoryBreakdownChart = null;
+            }
+            const catEmpty = document.getElementById('empty-cat-chart');
+            const legendEl = document.getElementById('category-legend');
+            legendEl.innerHTML = '';
+
+            if(!charts.categoryBreakdown || charts.categoryBreakdown.length === 0){
+                catEmpty.style.display = 'flex';
+            }else{
+                catEmpty.style.display = 'none';
+                const colors = [
+                    '#16A87B', '#E8BA2E', '#46BE97',
+                    '#0E7A5A', '#7BC8A4', '#D9B44A',
+                    '#5B8C85', '#3B82F6', '#8A8D91'
+                ];
+                const labels = charts.categoryBreakdown.map(c => c.category);
+                const values = charts.categoryBreakdown.map(c => c.total);
+                const grandTotal = values.reduce((a, b) => a + b, 0);
+
+                categoryBreakdownChart = new Chart(document.getElementById('categoryBreakdownChart'), {
+                    type: 'doughnut',
+                    data: {
+                        labels,
+                        datasets: [{
+                            data: values,
+                            backgroundColor: labels.map((_, i) => colors[i % colors.length]),
+                            borderWidth: 2,
+                            borderColor: '#ffffff'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '64%',
+                        plugins: { legend: { display: false } }
+                    }
+                });
+
+                charts.categoryBreakdown.forEach((c, idx) => {
+                    const row = document.createElement('div');
+                    row.className = 'legend-row';
+                    const left = document.createElement('div');
+                    left.className = 'legend-left';
+                    const dot = document.createElement('span');
+                    dot.className = 'legend-dot';
+                    dot.style.background = colors[idx % colors.length];
+                    const name = document.createElement('span');
+                    const pct = grandTotal > 0 ? ((c.total / grandTotal) * 100).toFixed(0) : 0;
+                    name.textContent = `${c.category} (${pct}%)`;
+                    left.append(dot, name);
+                    const amt = document.createElement('strong');
+                    amt.textContent = formatINR(c.total);
+                    row.append(left, amt);
+                    legendEl.appendChild(row);
+                });
+            }
+
+            // 3. Daily Spending Trend
+            if(dailyTrendChart){
+                dailyTrendChart.destroy();
+                dailyTrendChart = null;
+            }
+            const trendEmpty = document.getElementById('empty-trend-chart');
+            const hasTrendExpenses = charts.dailyTrend.some(d => d.expense > 0);
+            if(!hasTrendExpenses){
+                trendEmpty.style.display = 'flex';
+            }else{
+                trendEmpty.style.display = 'none';
+                dailyTrendChart = new Chart(document.getElementById('dailyTrendChart'), {
+                    type: 'line',
+                    data: {
+                        labels: charts.dailyTrend.map(d => String(d.day)),
+                        datasets: [{
+                            label: 'Daily Spending (₹)',
+                            data: charts.dailyTrend.map(d => d.expense),
+                            borderColor: '#16A87B',
+                            backgroundColor: 'rgba(22, 168, 123, 0.14)',
+                            fill: true,
+                            tension: 0.32,
+                            pointRadius: 3,
+                            pointHoverRadius: 5,
+                            pointBackgroundColor: '#0E7A5A'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { callback: v => '₹' + v }
+                            },
+                            x: {
+                                grid: { display: false },
+                                title: { display: true, text: 'Day of Month', font: { size: 11 } }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 4. Previous Month Comparison
+            if(monthComparisonChart){
+                monthComparisonChart.destroy();
+                monthComparisonChart = null;
+            }
+            const comp = charts.monthComparison;
+            const compEmpty = document.getElementById('empty-comp-chart');
+            const hasCompData = comp.currentIncome || comp.currentExpense || comp.previousIncome || comp.previousExpense;
+            if(!hasCompData){
+                compEmpty.style.display = 'flex';
+            }else{
+                compEmpty.style.display = 'none';
+                monthComparisonChart = new Chart(document.getElementById('monthComparisonChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['Income', 'Expenses', 'Net Savings'],
+                        datasets: [
+                            {
+                                label: comp.previousLabel,
+                                data: [comp.previousIncome, comp.previousExpense, comp.previousSavings],
+                                backgroundColor: '#CBD5E1',
+                                borderRadius: 7
+                            },
+                            {
+                                label: comp.currentLabel,
+                                data: [comp.currentIncome, comp.currentExpense, comp.currentSavings],
+                                backgroundColor: '#16A87B',
+                                borderRadius: 7
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'bottom' } },
+                        scales: {
+                            y: {
+                                ticks: { callback: v => '₹' + v }
+                            },
+                            x: { grid: { display: false } }
+                        }
+                    }
+                });
+            }
+        }
+
+        function renderRecentTransactions(txs, period){
+            const container = document.getElementById('recent-transactions-content');
+            container.innerHTML = '';
+
+            if(!txs || txs.length === 0){
+                const empty = document.createElement('div');
+                empty.className = 'empty-state-box';
+                empty.innerHTML = `
+                    <img src="images/no-results.png" alt="No transactions">
+                    <h3>No transactions for ${period.label}</h3>
+                    <p>Start logging your income or expenses for this month to see insights, charts, and predictions.</p>
+                    <div class="empty-cta-row">
+                        <a href="/expenses" class="empty-cta-btn">+ Add Expense</a>
+                        <a href="/income" class="empty-cta-btn secondary">+ Add Income</a>
+                    </div>
+                `;
+                container.appendChild(empty);
+                return;
+            }
+
+            const wrap = document.createElement('div');
+            wrap.className = 'tx-table-wrap';
+            const table = document.createElement('table');
+            table.className = 'tx-table';
+            table.innerHTML = `
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            `;
+            const tbody = table.querySelector('tbody');
+
+            txs.forEach(tx => {
+                const tr = document.createElement('tr');
+
+                const tdDesc = document.createElement('td');
+                const titleDiv = document.createElement('div');
+                titleDiv.className = 'tx-title-cell';
+                titleDiv.textContent = tx.title;
+                tdDesc.appendChild(titleDiv);
+                if(tx.description){
+                    const sub = document.createElement('div');
+                    sub.className = 'tx-desc-sub';
+                    sub.textContent = tx.description;
+                    tdDesc.appendChild(sub);
+                }
+
+                const tdCat = document.createElement('td');
+                const catPill = document.createElement('span');
+                catPill.className = 'tx-cat-pill';
+                catPill.textContent = tx.category;
+                tdCat.appendChild(catPill);
+
+                const tdDate = document.createElement('td');
+                tdDate.textContent = tx.date;
+
+                const tdType = document.createElement('td');
+                const typeBadge = document.createElement('span');
+                typeBadge.className = 'tx-type-badge ' + tx.type;
+                typeBadge.textContent = tx.type === 'income' ? 'Income' : 'Expense';
+                tdType.appendChild(typeBadge);
+
+                const tdAmt = document.createElement('td');
+                tdAmt.className = 'tx-amount ' + tx.type;
+                tdAmt.textContent = (tx.type === 'income' ? '+' : '-') + formatINR(tx.amount);
+
+                tr.append(tdDesc, tdCat, tdDate, tdType, tdAmt);
+                tbody.appendChild(tr);
+            });
+
+            wrap.appendChild(table);
+            container.appendChild(wrap);
+        }
+
+        function shiftMonth(delta){
+            let m = selectedMonth + delta;
+            let y = selectedYear;
+            if(m < 1){
+                m = 12;
+                y -= 1;
+            }else if(m > 12){
+                m = 1;
+                y += 1;
+            }
+            const yearSelect = document.getElementById('dash-year');
+            if(![...yearSelect.options].some(o => Number(o.value) === y)){
+                const opt = document.createElement('option');
+                opt.value = String(y);
+                opt.textContent = String(y);
+                yearSelect.appendChild(opt);
+            }
+            selectedMonth = m;
+            selectedYear = y;
+            document.getElementById('dash-month').value = String(selectedMonth);
+            document.getElementById('dash-year').value = String(selectedYear);
+            loadDashboard();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initSelectors();
+            loadProfile();
+            loadDashboard();
+
+            document.getElementById('dash-month').addEventListener('change', (e) => {
+                selectedMonth = Number(e.target.value);
+                loadDashboard();
+            });
+            document.getElementById('dash-year').addEventListener('change', (e) => {
+                selectedYear = Number(e.target.value);
+                loadDashboard();
+            });
+            document.getElementById('prev-month').addEventListener('click', () => shiftMonth(-1));
+            document.getElementById('next-month').addEventListener('click', () => shiftMonth(1));
+            document.getElementById('reset-month').addEventListener('click', () => {
+                selectedMonth = todayMonth;
+                selectedYear = todayYear;
+                document.getElementById('dash-month').value = String(selectedMonth);
+                document.getElementById('dash-year').value = String(selectedYear);
+                loadDashboard();
+            });
+
+            document.getElementById('next-tip-btn').addEventListener('click', () => {
+                showInsightAt(activeInsightIndex + 1);
+            });
+            document.getElementById('pilot-avatar-btn').addEventListener('click', () => {
+                const btn = document.getElementById('pilot-avatar-btn');
+                btn.classList.remove('bounce');
+                void btn.offsetWidth;
+                btn.classList.add('bounce');
+                if(companionInsights.length > 1){
+                    showInsightAt(activeInsightIndex + 1);
+                }
+            });
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function(){
+            const navCollapse=document.getElementById('navbarCollapse');
+            if(!navCollapse) return;
+            navCollapse.querySelectorAll('.nav-link').forEach(link=>{
+                link.addEventListener('click',()=>{
+                    const bsCollapse=bootstrap.Collapse.getInstance(navCollapse);
+                    if(bsCollapse && navCollapse.classList.contains('show')) bsCollapse.hide();
+                });
+            });
+            document.addEventListener('click',(e)=>{
+                const navbar=document.getElementById('navbar');
+                if(navbar && !navbar.contains(e.target) && navCollapse.classList.contains('show')){
+                    const bsCollapse=bootstrap.Collapse.getInstance(navCollapse);
+                    if(bsCollapse) bsCollapse.hide();
+                }
+            });
+        })();
+    </script>
+
+</body>
+</html>

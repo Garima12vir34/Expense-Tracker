@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - FinPilot</title>
+    <link rel="stylesheet" href="profile.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Smooch+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <div class="page">
+        <nav class="navbar navbar-expand-lg fixed-top" id="navbar">
+        <div class="container-fluid">
+
+            <img class="navbar-header" src="images/logo (2).png" id="nav-image">
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarCollapse"
+                    aria-controls="navbarCollapse"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+
+                <ul class="navbar-nav me-auto mb-2">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/home">
+                            <img src="images/house.png">
+                            Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/expenses">
+                            <img src="images/spending.png">
+                            Add Expenses
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/income">
+                            <img src="images/arrows.png">
+                            Add Income
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/reports">
+                            <img src="images/report.png">
+                            Reports
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/budget">
+                            <img src="images/budget.png">
+                            Budget
+                        </a>
+                    </li>
+
+                </ul>
+
+                <ul class="navbar-nav mb-2">
+
+                    <li class="nav-item" id="profile-section">
+                        <a class="nav-link active" href="/profile">
+                            <img src="images/user.png" id="profile-img">
+                            Profile
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+    </nav>
+
+        <main class="main">
+            <div id="main-1">
+                <div id="profile-section-1">
+                    <div id="avatar-initial">A</div>
+                    <div id="greeting">
+                        Welcome Back!
+                        <span id="username" aria-live="polite">Loading…</span>
+                    </div>
+                    <button id="logout">Logout</button>
+                    <button id="delete" data-bs-toggle="modal" data-bs-target="#DeleteAccount">Delete Account</button>
+                    <div id="warning">This action can't be undone.</div>
+                </div>
+
+                <div id="profile-section-2">
+                    <table>
+                        <tr id="heading">
+                            <th>Info</th>
+                            <th>Value</th>
+                            <th>Action</th>
+                        </tr>
+                        <tr>
+                            <td class="info">User Id</td>
+                            <td id="userId"></td>
+                            <td class="no-edit">—</td>
+                        </tr>
+                        <tr>
+                            <td class="info">User Name</td>
+                            <td id="usernameinfo"></td>
+                            <td><button class="edit" data-bs-toggle="modal" data-bs-target="#editUserName"><img src="images/edit.png" class="imgedit">EDIT</button></td>
+                        </tr>
+                        <tr>
+                            <td class="info">User Email Address</td>
+                            <td id="email"></td>
+                            <td><button class="edit" data-bs-toggle="modal" data-bs-target="#editEmail"><img src="images/edit.png" class="imgedit">EDIT</button></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </main>
+        <div class="modal fade" id="editEmail" tabindex="-1" aria-labelledby="myModalLabel" aria-hidden="True">
+           <div class="modal-dialog">
+             <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="myModalLabel">Edit Email</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="close"></button>
+                </div>
+                <div class="modal-body">
+                   <form method="post">
+                    <div class="mb-3">
+                        <label>Previous Value</label>
+                        <input class="form-control" readonly id="previous_value_email">
+                    </div>
+                    <div class="mb-3">
+                        <label>New Value</label>
+                        <input class="form-control" type="text" id="new_value_email">
+                        <div id="errorMessage"></div>
+                    </div>
+                   </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" id="changeEmail">Save</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+             </div>
+           </div>
+        </div>
+        <div class="modal fade" id="editUserName" tabindex="-1" aria-labelledby="myModalLabelUser" aria-hidden="True">
+           <div class="modal-dialog">
+             <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="myModalLabelUser">Edit Username</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="close"></button>
+                </div>
+                <div class="modal-body">
+                   <form method="post">
+                    <div class="mb-3">
+                        <label>Previous Value</label>
+                        <input class="form-control" readonly id="previous_value_username">
+                    </div>
+                    <div class="mb-3">
+                        <label>New Value</label>
+                        <input class="form-control" type="text" id="new_value_username">
+                        <div id="errorMessageUserName"></div>
+                    </div>
+                   </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" id="changeUserName">Save</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+             </div>
+           </div>
+        </div>
+        <div class="modal fade" id="DeleteAccount" tabindex="-1" aria-labelledby="DeleteLabel" aria-hidden="True">
+           <div class="modal-dialog">
+             <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="DeleteLabel">Delete Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="close"></button>
+                </div>
+                <div class="modal-body">
+                   <form method="post">
+                    <div class="mb-3">
+                        <label>Enter Your Password</label>
+                        <input class="form-control" type="password" id="password">
+                        <div id="errorMessagePassword"></div>
+                    </div>
+                   </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" id="deleteaccount">Delete</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+             </div>
+           </div>
+        </div>
+        <footer id="footer">
+            <div id="footer-1">
+                <img src="images/hand.png" id="imgfooter" alt="">
+                <p id="footer-tagline">Your Personal Finance Companion.</p>
+            </div>
+            <div id="footer-2">&copy; Subjected to Copyright</div>
+        </footer>
+    </div>
+
+    <script>
+        async function loadProfile(){
+            try{
+                const response = await fetch('/api/profile', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+   
+                const data = await response.json();
+
+                if(data.success){
+                    document.getElementById('username').textContent = data.username || '';
+                    document.getElementById('usernameinfo').textContent=data.username || '';
+                    document.getElementById('email').textContent=data.email || '';
+                    document.getElementById('userId').textContent=data.userid || '';
+                    document.getElementById('avatar-initial').textContent = (data.username || '?').charAt(0).toUpperCase();
+                    document.getElementById('previous_value_email').value=data.email || '';
+                    document.getElementById('previous_value_username').value=data.username || '';
+                } else {
+                    window.location.href = '/';
+                }
+            } catch(err){
+                document.getElementById('username').textContent='Unable to Load';
+                console.error('Failed to load profile:', err);
+            }
+        }
+
+        loadProfile();
+        document.getElementById('changeEmail').addEventListener('click', async () => {
+          const newemail = document.getElementById('new_value_email').value.trim();
+          const userid = document.getElementById('userId').textContent;
+          const email = document.getElementById('email').textContent.trim();
+          document.getElementById('errorMessage').textContent = '';
+          if (!newemail) {
+            document.getElementById('errorMessage').textContent = 'Enter New Email Address.';
+            return;
+          }
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailPattern.test(newemail)) {
+            document.getElementById('errorMessage').textContent = 'Enter Valid Email Address.';
+            return;
+        }
+          if (email.toLowerCase() === newemail.toLowerCase()) {
+            document.getElementById('errorMessage').textContent = 'Both Email Addresses are the same.';
+            return;
+        }
+          const payload = { newemail, userid };
+          try {
+           const existingEmail = await fetch('/api/existing', {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+        });
+        const data1 = await existingEmail.json();
+
+        if (!data1.success) {
+            document.getElementById('errorMessage').textContent = data1.message;
+            return;
+        }
+        const editemail = await fetch('/api/emailChange', {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+        });
+        const data2 = await editemail.json();
+
+        if (data2.success) {
+            await loadProfile();
+            const modalElement = document.getElementById('editEmail');
+            const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+            modal.hide();
+
+        } else {
+            document.getElementById('errorMessage').textContent = data2.message;
+        }
+
+    } catch (err) {
+        console.error(err);
+        document.getElementById('errorMessage').textContent = 'Server Error. Please Try Again.';
+    }
+});
+    document.getElementById('changeUserName').addEventListener('click',async()=>{
+     const newusername=document.getElementById('new_value_username').value.trim();
+     const userid=document.getElementById('userId').textContent;
+     document.getElementById('errorMessageUserName').textContent='';
+     if(!newusername){
+        document.getElementById('errorMessageUserName').textContent='Enter User Name';
+        return;
+     }
+     if(newusername.length<3){
+        document.getElementById('errorMessageUserName').textContent='Username must be at least 3 characters long.';
+        return;
+     }
+     const payload={newusername,userid};
+     try{
+         const changeusername = await fetch('/api/username', {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+        });
+        const data = await changeusername.json();
+
+        if (data.success) {
+            await loadProfile();
+            const modalElement = document.getElementById('editUserName');
+            const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+            modal.hide();
+        } else {
+            document.getElementById('errorMessageUserName').textContent = data.message || 'Unable to update username.';
+        }
+     }catch(err){
+       console.error(err);
+        document.getElementById('errorMessageUserName').textContent = 'Server Error. Please Try Again.';
+     }
+
+    });
+        document.getElementById('editEmail').addEventListener('show.bs.modal', () => {
+           document.getElementById('errorMessage').textContent = '';
+           document.getElementById('new_value_email').value='';
+        });
+        document.getElementById('editUserName').addEventListener('show.bs.modal', () => {
+           document.getElementById('errorMessageUserName').textContent = '';
+           document.getElementById('new_value_username').value='';
+        });
+        document.getElementById('DeleteAccount').addEventListener('show.bs.modal', () => {
+           document.getElementById('errorMessagePassword').textContent = '';
+           document.getElementById('password').value = '';
+        });
+        document.getElementById('logout').addEventListener('click', async () => {
+           try {
+             const res = await fetch('/api/logout', {
+               method: 'POST',
+               credentials: 'include'
+             });
+             const data = await res.json();
+             if (data.success) {
+               window.location.href = '/';
+             }
+           } catch (err) {
+             console.error('Logout failed:', err);
+           }
+        });
+      document.getElementById('deleteaccount').addEventListener('click',async()=>{
+        document.getElementById('errorMessagePassword').textContent='';
+        const password=document.getElementById('password').value;
+        const email=document.getElementById('email').textContent.trim();
+        if(!password){
+            document.getElementById('errorMessagePassword').textContent='Enter Password';
+            return;
+        };
+        const payload={password,email};
+        try{
+          const DeleteAccount = await fetch('/api/delete',{
+            method:'POST',
+            credentials:"include",
+            headers:{
+                'Content-Type':'application/json'
+            },
+            body:JSON.stringify(payload)
+          });
+          const data= await DeleteAccount.json();
+          if(data.success){
+            document.getElementById('password').value='';
+            window.location.href='/';
+          } else {
+            document.getElementById('errorMessagePassword').textContent=data.message || 'Unable to delete account.';
+          }
+        }catch(err){
+           console.log(err);
+           document.getElementById('errorMessagePassword').textContent='Server Error';
+        }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function(){
+            const navCollapse=document.getElementById('navbarCollapse');
+            if(!navCollapse) return;
+            navCollapse.querySelectorAll('.nav-link').forEach(link=>{
+                link.addEventListener('click',()=>{
+                    const bsCollapse=bootstrap.Collapse.getInstance(navCollapse);
+                    if(bsCollapse && navCollapse.classList.contains('show')) bsCollapse.hide();
+                });
+            });
+            document.addEventListener('click',(e)=>{
+                const navbar=document.getElementById('navbar');
+                if(navbar && !navbar.contains(e.target) && navCollapse.classList.contains('show')){
+                    const bsCollapse=bootstrap.Collapse.getInstance(navCollapse);
+                    if(bsCollapse) bsCollapse.hide();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

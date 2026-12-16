@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget - FinPilot</title>
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="budget.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Cursive:wght@400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Cursive:wght@400..700&family=Smooch+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Cursive:wght@400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Smooch+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Edu+NSW+ACT+Cursive:wght@400..700&family=Edu+VIC+WA+NT+Hand:wght@400..700&family=Libertinus+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Oswald:wght@200..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Satisfy&family=Smooch+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg  fixed-top" id="navbar">
+        <div class="container-fluid">
+            <img class="navbar-header" src="images/logo (2).png" id="nav-image">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav me-auto mb-2">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/home"><img src="images/house.png">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/expenses"><img src="images/spending.png">Add Expenses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/income"><img src="images/arrows.png">Add Income</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/reports"><img src="images/report.png">Reports</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/budget"><img src="images/budget.png">Budget</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav mb-2">
+                    <li class="nav-item" id="profile-section">
+                        <a class="nav-link" href="/profile"><img src="images/user.png" id="profile-img">Profile</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="main">
+        <div class="heading">
+           <div id="main-heading">Budget Management</div>
+           <div id="sub-heading">Plan your monthly spending and stay within your financial goals.</div>
+        </div>
+        <div class="total-budget">
+     <div class="container">
+        <div class="row">
+            <div class="col-lg-4" id="onegrid">
+          <form>
+             <div class="mb-3">
+                <label>Month</label>
+                <select class="form-control" id="month">
+                    <option value="" selected disabled>Select Month</option>
+                    <option value="01">January</option>
+                    <option value="02">February</option>
+                    <option value="03">March</option>
+                    <option value="04">April</option>
+                    <option value="05">May</option>
+                    <option value="06">June</option>
+                    <option value="07">July</option>
+                    <option value="08">August</option>
+                    <option value="09">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12">December</option>
+                </select>
+             </div>
+             <div class="mb-3">
+                <label>Year</label>
+                <select class="form-control" id="year">
+                    <option value="" disabled>Select Year</option>
+                </select>
+             </div>
+             <div class="mb-3">
+                <label>Enter Total Budget</label>
+                <input type="number" class="form-control" placeholder="eg 50000.00" id="budget">
+                <div class="error" id="setbtnerror"></div>
+             </div>
+             <div id="setdiv">
+                <button id="setbudget">Set Budget</button>
+             </div>
+          </form>
+          <div class="budget-progress">
+           <div class="progress-title">
+              <span>Budget Usage</span>
+              <span id="percentage">0%</span>
+           </div>
+           <div class="budget-progress-bar">
+              <div id="allocated-bar"></div>
+           </div>
+            <div class="progress-labels">
+              <span>
+              <span class="dot allocated-dot"></span>
+               Allocated: ₹<span id="allocated-bar-value">0.00</span>
+              </span>
+              <span>
+              <span class="dot remaining-dot"></span>
+              Remaining: ₹<span id="remaining-bar-value">0.00</span>
+             </span>
+            </div>
+        </div>
+          </div>
+          <div class="col-lg-8" id="setbudgetparticular">
+             <div class="setbudgetparticular1">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="head">
+                            <img src="images/cinema.png">
+                            <div class="card-title">
+                                <div>Entertainment Budget</div>
+                            </div>
+                        </div>
+                            <div class="add">
+                              <span class="currency-icon-loss">₹</span>&nbsp;
+                              <input type="number" data-category="Entertainment" class="category-budget">
+                            </div>
+                            <div class="categorydiv"></div>
+                            <div class="setbudgetbtn"><button class="category-budget-btn">Set Budget</button></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="head">
+                            <img src="images/online-shopping.png">
+                            <div class="card-title">
+                                <div>Shopping</div>
+                                <div>Budget</div>
+                            </div>
+                        </div>
+                        <div class="add">
+                            <span class="currency-icon-loss">₹</span>&nbsp;
+                            <input type="number" data-category="Shopping" class="category-budget">
+                        </div>
+                        <div class="categorydiv"></div>
+                        <div class="setbudgetbtn"><button class="category-budget-btn">Set Budget</button></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="head">
+                            <img src="images/tuition.png">
+                            <div class="card-title">
+                                <div>Education</div>
+                                <div>Budget</div>
+                            </div>
+                        </div>
+                        <div class="add">
+                            <span class="currency-icon-loss">₹</span>&nbsp;
+                            <input type="number" data-category="Education" class="category-budget">
+                        </div>
+                        <div class="categorydiv"></div>
+                        <div class="setbudgetbtn"><button class="category-budget-btn">Set Budget</button></div>
+                   </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="head">
+                            <img src="images/travel.png">
+                            <div class="card-title">
+                                <div>Travel</div>
+                                <div>Budget</div>
+                            </div>
+                        </div>
+                        <div class="add">
+                            <span class="currency-icon-loss">₹</span>&nbsp;
+                            <input type="number" data-category="Travel" class="category-budget">
+                        </div>
+                        <div class="categorydiv"></div>
+                        <div class="setbudgetbtn"><button class="category-budget-btn">Set Budget</button></div>
+                    </div>
+                </div>
+            </div>
+             <div class="setbudgetparticular1">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="head">
+                            <img src="images/burger.png">
+                            <div class="card-title">
+                                <div>Food</div>
+                                <div>Budget</div>
+                            </div>
+                        </div>
+                        <div class="add">
+                            <span class="currency-icon-loss">₹</span>&nbsp;
+                            <input type="number" data-category="Food" class="category-budget">
+                        </div>
+                        <div class="categorydiv"></div>
+                        <div class="setbudgetbtn"><button class="category-budget-btn">Set Budget</button></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="head">
+                            <img src="images/invoice.png">
+                            <div class="card-title">
+                                <div>Bills</div>
+                                <div>Budget</div>
+                            </div>
+                        </div>
+                        <div class="add">
+                            <span class="currency-icon-loss">₹</span>&nbsp;
+                            <input type="number" data-category="Bills" class="category-budget">                        
+                        </div>
+                        <div class="categorydiv"></div>
+                        <div class="setbudgetbtn"><button class="category-budget-btn">Set Budget</button></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="head">
+                            <img src="images/healthcare.png">
+                            <div class="card-title">
+                                <div>Healthcare</div>
+                                <div>Budget</div>
+                            </div>
+                        </div>
+                        <div class="add">
+                            <span class="currency-icon-loss">₹</span>&nbsp;
+                            <input type="number" data-category="Healthcare" class="category-budget">
+                        </div>
+                        <div class="categorydiv"></div>
+                        <div class="setbudgetbtn"><button class="category-budget-btn">Set Budget</button></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="head">
+                            <img src="images/earning.png">
+                            <div class="card-title">
+                                <div>Investment</div>
+                                <div>Budget</div>
+                            </div>
+                        </div>
+                        <div class="add">
+                            <span class="currency-icon-loss">₹</span>&nbsp;
+                            <input type="number" data-category="Investment" class="category-budget">
+                        </div>
+                        <div class="categorydiv"></div>
+                        <div class="setbudgetbtn"><button class="category-budget-btn">Set Budget</button></div>
+                    </div>
+                </div>
+             </div>
+          </div>
+          </div>
+          </div>
+        </div>
+        <div id="budget-charts">
+            <div class="chart-card">
+                <h3>Budget Allocation</h3>
+                <p>How your monthly budget is distributed</p>
+                <div class="chart-container">
+                 <canvas id="budgetAllocationChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h3>Budget v/s Actual Spending</h3>
+                <p>Compare your allocated budget with actual expenses</p>
+                <div class="chart-container">
+                 <canvas id="budgetVsSpendingChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="insightcartoon">
+        <div id="insightbubble">
+          <span id="insightmessage"></span>
+        </div>
+        <img src="images/car.png">
+    </div>
+     <footer id="footer">
+
+        <div id="footer-1">
+            <img src="images/hand.png" id="imgfooter">
+
+            <p style="color:#46BE97; font-family:'Smooch Sans', cursive; letter-spacing:1px; font-size:15px;">
+                Your Personal Finance Companion.
+            </p>
+        </div>
+
+        <div id="footer-2" style="color:#46BE97; font-family:'Smooch Sans', cursive; font-size:15px;">
+            &copy; Subjected to Copyright
+        </div>
+
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        let categories=[];
+        let values=[];
+        let budgetAllocationChart = null;
+        let budgetVsSpendingChart = null;
+        let spendingCategories = [];
+        let spendingValues = [];
+        function getTodaydate(){
+            const d= new Date();
+            const offset=d.getTimezoneOffset();
+            const local= new Date(d.getTime()-offset*60000);
+            return local.toISOString().split('T')[0];
+        }
+        async function loadBudget(){
+            categories=[];
+            values=[];
+            spendingCategories = [];
+            spendingValues = [];
+
+            // Remove charts from the previously selected month
+            if (budgetAllocationChart) {
+                budgetAllocationChart.destroy();
+                budgetAllocationChart = null;
+            }
+
+            if (budgetVsSpendingChart) {
+                budgetVsSpendingChart.destroy();
+                budgetVsSpendingChart = null;
+            }
+
+            const month=document.getElementById('month').value;
+            const year=document.getElementById('year').value;
+            if(!month || !year) return;
+            const payload={month,year}
+            let allcategory=0;
+            let remain=0;
+            let total=0;
+            try{
+                const res=await fetch('/api/budgetmonth',{
+                    method:'POST',
+                    headers:{'Content-Type':'application/json'},
+                    body:JSON.stringify(payload)
+                });
+                const data=await res.json();
+                document.getElementById('budget').value='';
+                document.querySelectorAll('.category-budget').forEach(input=>{
+                    input.value='';
+                })
+                if(data.success){
+                    data.budget.forEach(item=>{
+                    if(item.category=='Total'){
+                        document.getElementById('budget').value=item.amount;
+                        total=Number(item.amount);
+                        remain=Number(item.amount);
+                    }else{
+                        const input = document.querySelector(
+                        `.category-budget[data-category="${item.category}"]`
+                        );
+                        if(input){
+                            input.value=item.amount;
+                            categories.push(item.category);
+                            values.push(Number(item.amount));
+                            allcategory+=Number(item.amount);
+                        }
+                    }
+                })
+                }
+
+                const res1=await fetch('/api/expensecategory',{
+                    method:'POST',
+                    headers:{'Content-Type':'application/json'},
+                    body:JSON.stringify(payload)
+                })
+                const data1=await res1.json();
+                if(data1.success){
+                    data1.expense.forEach(item=>{
+                        spendingCategories.push(item.category);
+                        spendingValues.push(Number(item.total));
+                    })
+                }
+                if (budgetAllocationChart) {
+                   budgetAllocationChart.destroy();
+                }
+                budgetAllocationChart=new Chart(document.getElementById("budgetAllocationChart"),{
+                  type:'doughnut',
+                  data:{
+                    labels:categories,
+                    datasets:[{
+                     data:values
+                  }]
+                  },
+                  options:{
+                    responsive:true,
+                    plugins:{
+                      legend:{
+                        position:'bottom'
+                    }
+                  }
+                 }
+
+                })
+                const allcategories=[...new Set([...categories,...spendingCategories])];
+                const budgetData=[];
+                const spendingData=[];
+                allcategories.forEach(category=>{
+                    const budgetIndex=categories.indexOf(category);
+                    if(budgetIndex!=-1){
+                        budgetData.push(values[budgetIndex]);
+                    }else{
+                        budgetData.push(0);
+                    }
+                    const spendingIndex=spendingCategories.indexOf(category);
+                    if(spendingIndex!=-1){
+                        spendingData.push(spendingValues[spendingIndex]);
+                    }else{
+                        spendingData.push(0);
+                    }
+                })
+                if (budgetVsSpendingChart) {
+                      budgetVsSpendingChart.destroy();
+                }
+                budgetVsSpendingChart=new Chart(document.getElementById('budgetVsSpendingChart'),{
+                    type:'bar',
+                    data:{
+                        labels:allcategories,
+                        datasets:[
+                            {
+                                label:'Budget',
+                                data:budgetData
+                            },
+                            {
+                                label:'Actual Spending',
+                                data:spendingData
+                            }
+                        ]
+                    },
+                     options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    scales: {
+
+                        y: {
+
+                            beginAtZero: true,
+
+                            ticks: {
+
+                                callback: function(value) {
+                                    return '₹' + value;
+                                }
+
+                            }
+
+                        }
+
+                    },
+                     plugins: {
+
+                        legend: {
+                            position: 'bottom'
+                        }
+
+                    }
+                }
+                })
+                remain=remain-Number(allcategory);
+
+                if(total<=0){
+                    document.getElementById('allocated-bar').style.width = '0%';
+                    document.getElementById('percentage').textContent = '0%';
+                    document.getElementById('allocated-bar-value').textContent =
+                        allcategory.toFixed(2);
+                    document.getElementById('remaining-bar-value').textContent = '0.00';
+                    return;
+                }
+
+                let percentage=(allcategory/total)*100;
+                percentage = Math.min(percentage, 100);
+                document.getElementById('allocated-bar').style.width =
+                percentage + '%';
+                document.getElementById('percentage').textContent =
+                percentage.toFixed(1) + '%';
+                document.getElementById('allocated-bar-value').textContent =
+                allcategory.toFixed(2);
+               document.getElementById('remaining-bar-value').textContent =
+               remain.toFixed(2);
+            }catch(err){
+                console.log(err);
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded',async()=>{
+            const yearSelect=document.getElementById('year');
+            const currentYear=getTodaydate().split('-')[0];
+            let i=1;
+            for(let year=currentYear;year>=2020;year--){
+                const option=document.createElement('option');
+                option.textContent=year;
+                option.value=year;
+                yearSelect.appendChild(option);
+                if(i==1){
+                    option.selected=true;
+                    i--;
+                }
+            }
+            const monthSelect=document.getElementById('month');
+            const currentMonth=getTodaydate().split('-')[1];
+            monthSelect.value = currentMonth;
+             await loadBudget();
+            await generateInsights();
+        });
+        document.getElementById('setbudget').addEventListener('click',async(e)=>{
+            e.preventDefault();
+            const month=document.getElementById('month').value;
+            const year=document.getElementById('year').value;
+            const budget=document.getElementById('budget').value;
+            const errorEl=document.getElementById('setbtnerror');
+            errorEl.textContent="";
+            errorEl.style.color="red";
+            if(!month || !year){
+                errorEl.textContent="Select Month and Year";
+                return;
+            }
+            if(!budget || Number(budget)<=0){
+                errorEl.textContent="Enter a valid Total Budget for the month";
+                return;
+            }
+            const payload={month,year,budget};
+            try{
+                const res=await fetch('/api/totalbudget',{
+                    method:'POST',
+                    headers:{'Content-Type':'application/json'},
+                    body:JSON.stringify(payload)
+                });
+                const data=await res.json();
+                if(data.success){
+                    errorEl.style.color='#16A87B';
+                    errorEl.textContent=data.message || 'Budget saved successfully';
+                    setTimeout(()=>{ errorEl.textContent=''; errorEl.style.color='red'; }, 2500);
+                    await loadBudget();
+                    await generateInsights();
+                } else {
+                    errorEl.textContent=data.message || 'Unable to set total budget';
+                }
+            }catch(err){
+                console.log(err);
+                errorEl.textContent='Server Error';
+            }
+        });
+        document.querySelectorAll('.category-budget-btn').forEach(button=>{
+            button.addEventListener('click',async(e)=>{
+              e.preventDefault();
+              const card=button.closest('.card');
+              const input=card.querySelector('.category-budget');
+              const category=input.dataset.category;
+              const budget=input.value;
+              const month=document.getElementById('month').value;
+              const year=document.getElementById('year').value;
+              const error = card.querySelector('.categorydiv');
+              error.classList.remove('category-error','successmessage');
+              error.textContent='';
+              if(!month || !year){
+                error.classList.add('category-error');
+                error.textContent='Select Month & Year';
+                return;
+              }
+              if(budget==''){
+                error.classList.add('category-error');
+                error.textContent='Enter Budget'
+                return ;
+              }
+              const categoryBudget=Number(budget);
+              if(categoryBudget<0){
+               error.classList.add('category-error');
+                error.textContent='Enter Valid Budget'
+                return ;
+              }
+              const payload={category,budget,month,year}
+              try{
+                const res=await fetch('/api/categorybudget',{
+                    method:'POST',
+                    headers:{'Content-Type':'application/json'},
+                    body:JSON.stringify(payload)
+                })
+               const data=await res.json();
+               if(!data.success){
+                error.classList.add('category-error');
+                error.textContent=data.message;
+                return;
+               }
+               error.classList.remove('category-error');
+               error.textContent = '';
+               if(data.success){
+                error.textContent='Budget Set Successfully';
+                error.classList.add('successmessage');
+                setTimeout(() => {
+                    error.textContent = '';
+                    error.classList.remove('successmessage');
+                }, 2000);
+                await loadBudget();
+                await generateInsights();
+               }
+              }catch(err){
+                console.log(err);
+                error.classList.add('category-error');
+                error.textContent='Server Error';
+              }
+            })
+        })
+        function showInsight(message){
+            const cartoon=document.getElementById('insightcartoon');
+            const bubble=document.getElementById('insightbubble');
+            const messagebox=document.getElementById('insightmessage');
+            messagebox.textContent=message;
+            cartoon.style.display='flex';
+            setTimeout(()=>{
+                cartoon.style.display='none';
+            },6000);
+        }
+        async function generateInsights(){
+            const month=document.getElementById('month').value;
+            const year=document.getElementById('year').value;
+            if(!month || !year) return;
+            const payload={month,year}
+            try{
+              const expense=await fetch('/api/expensecategory',{
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body:JSON.stringify(payload)
+              });
+              const data=await expense.json();
+              const budget=await fetch('/api/budgetmonth',{
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body:JSON.stringify(payload)
+              })
+              const data1=await budget.json();
+              let foodBudget=0;
+              let foodSpent=0;
+              if(data.success){
+                data.expense.forEach(item=>{
+                    if(item.category=="Food"){
+                        foodSpent=Number(item.total);
+                    }
+                })
+              }
+              if(data1.success){
+                data1.budget.forEach(item=>{
+                    if(item.category=="Food"){
+                        foodBudget=Number(item.amount);
+                    }
+                })
+              }
+              if(foodBudget>0){
+                const percentage=((foodSpent)/(foodBudget))*100;
+                if(percentage>=100){
+                    showInsight("🍔 Oops! You have already crossed you Food Budget.");
+                }else if(percentage>=80){
+                    showInsight("🍕 Easy there! You are getting close to your food Budget!");
+                }else if(percentage>=50){
+                    showInsight("🍜 You are halfway through your budget. Keep an eye on your snacks!");
+                }else{
+                    showInsight("🍟 Nice! Your food spending is under control");
+                }
+              }
+            }catch(err){
+               console.log(err);
+            }
+        }
+        document.getElementById('month').addEventListener('change', async () => {
+            await loadBudget();
+            await generateInsights();
+        });
+
+        document.getElementById('year').addEventListener('change', async () => {
+            await loadBudget();
+            await generateInsights();
+        });
+    </script> 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function(){
+            const navCollapse=document.getElementById('navbarCollapse');
+            if(!navCollapse) return;
+            navCollapse.querySelectorAll('.nav-link').forEach(link=>{
+                link.addEventListener('click',()=>{
+                    const bsCollapse=bootstrap.Collapse.getInstance(navCollapse);
+                    if(bsCollapse && navCollapse.classList.contains('show')) bsCollapse.hide();
+                });
+            });
+            document.addEventListener('click',(e)=>{
+                const navbar=document.getElementById('navbar');
+                if(navbar && !navbar.contains(e.target) && navCollapse.classList.contains('show')){
+                    const bsCollapse=bootstrap.Collapse.getInstance(navCollapse);
+                    if(bsCollapse) bsCollapse.hide();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
