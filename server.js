@@ -1,24 +1,42 @@
 require('dotenv').config();
-const express=require('express');
-const db=require('./config/db');
-const app=express();
-const path=require('path');
-const bcrypt=require('bcrypt');
-const session =require('express-session');
 
-const emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-function isValidDateString(val){
-    return typeof val==='string' && /^\d{4}-\d{2}-\d{2}$/.test(val) && !Number.isNaN(Date.parse(val));
+const express = require('express');
+const db = require('./config/db');
+const app = express();
+const path = require('path');
+const bcrypt = require('bcrypt');
+const session = require('express-session');
+const MySQLStore = require('express-mysql-session')(session);
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function isValidDateString(val) {
+    return typeof val === 'string' &&
+        /^\d{4}-\d{2}-\d{2}$/.test(val) &&
+        !Number.isNaN(Date.parse(val));
 }
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname,"public")));
+app.use(express.static(path.join(__dirname, "public")));
+
+app.set("trust proxy", 1);
+
+const sessionStore = new MySQLStore({
+    createDatabaseTable: true,
+    clearExpired: true,
+    expiration: 24 * 60 * 60 * 1000
+}, db.promise());
+
 app.use(session({
-    secret: process.env.SESSION_SECRET || 'mySecretKey',
+    secret: process.env.SESSION_SECRET,
+    store: sessionStore,
     resave: false,
     saveUninitialized: false,
     cookie: {
-        maxAge: 24 * 60 * 60 * 1000
+        maxAge: 24 * 60 * 60 * 1000,
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax"
     }
 }));
 function requireLogin(req,res,next){
@@ -1563,6 +1581,8 @@ app.post('/api/reportexpense',requireLogin,async(req,res)=>{
        })
     }
 })
-app.listen(3000,()=>{
-    console.log('Server listening on 3000');
-})
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server listening on ${PORT}`);
+});

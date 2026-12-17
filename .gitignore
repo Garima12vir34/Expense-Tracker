@@ -23,3 +23,5 @@ desktop.ini
 # Temporary files
 tmp/
 temp/
+
+SESSION_SECRET="06655a4355e5091d30336985d3c969f8a647774d0fc0b2968ac8bca949dc3ef7"
